@@ -1,24 +1,12 @@
 lazy import asyncio
 lazy import json
 import os
-import sys
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 lazy from urllib.request import Request, urlopen
 import uvicorn
-
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-
-if sys.version_info[:2] != (3, 15):
-    raise RuntimeError("Нужен Python 3.15")
-
-env_file = Path(__file__).with_name(".env")
-if env_file.exists():
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        name, separator, value = line.strip().partition("=")
-        if separator and name.strip().isidentifier():
-            os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
 
 app = FastAPI()
 MCP_URL = os.environ["MCP_URL"]

@@ -1,17 +1,10 @@
 lazy import json
 import os
-import sys
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
-if sys.version_info[:2] != (3, 15):
-    raise RuntimeError("Нужен Python 3.15")
-env_file = Path(__file__).with_name(".env")
-if env_file.exists():
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        name, separator, value = line.strip().partition("=")
-        if separator and name.strip().isidentifier():
-            os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
+import uvicorn
+
 app = FastAPI()
 ROOT = Path(os.getenv("MD_DIR", str(Path(__file__).with_name("notes")))).resolve()
 ROOT.mkdir(parents=True, exist_ok=True)
@@ -96,5 +89,4 @@ async def mcp(request: Request):
 
 
 if __name__ == "__main__":
-    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)
