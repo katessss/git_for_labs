@@ -66,7 +66,6 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
-*.md
 
 bow_model/
 .env
